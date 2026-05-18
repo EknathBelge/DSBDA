@@ -1,0 +1,105 @@
+pr 2 
+ https://www.virtualbox.org/wiki/Downloads 
+https://downloads.cloudera.com/demo_vm/virtualbox/cloudera-quickstart-vm-5.4.2-0-virtualbox.zip?utm_source=chatgpt.com
+Install virtual box , cloudera 
+#create java project IPProcess, 
+	    package IPProcess,
+	    class IPProcess
+
+https://chatgpt.com/share/6a085d19-a588-8320-b101-1cd16ac3ee17
+
+
+#write mapreduce code 
+
+import java.io.IOException;
+import java.util.StringTokenizer;
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class Driver {
+
+  public static class IPMapper
+       extends Mapper<Object, Text, Text, IntWritable>{
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text ip = new Text();
+
+    public void map(Object key, Text value, Context context
+                    ) throws IOException, InterruptedException {
+      // Assuming the IP address is the first token in each line
+      StringTokenizer itr = new StringTokenizer(value.toString());
+      if (itr.hasMoreTokens()) {
+        ip.set(itr.nextToken());
+        context.write(ip, one);
+      }
+    }
+  }
+
+  public static class IntSumReducer
+       extends Reducer<Text,IntWritable,Text,IntWritable> {
+    private IntWritable result = new IntWritable();
+
+    public void reduce(Text key, Iterable<IntWritable> values,
+                       Context context
+                       ) throws IOException, InterruptedException {
+      int sum = 0;
+      for (IntWritable val : values) {
+        sum += val.get();
+      }
+      result.set(sum);
+      context.write(key, result);
+    }
+  }
+
+  public static void main(String[] args) throws Exception {
+    Configuration conf = new Configuration();
+    Job job = Job.getInstance(conf, "IP address count");
+    job.setJarByClass(Driver.class);
+    job.setMapperClass(IPMapper.class);
+    job.setCombinerClass(IntSumReducer.class);
+    job.setReducerClass(IntSumReducer.class);
+    job.setOutputKeyClass(Text.class);
+    job.setOutputValueClass(IntWritable.class);
+    FileInputFormat.addInputPath(job, new Path(args[0]));
+    FileOutputFormat.setOutputPath(job, new Path(args[1]));
+    System.exit(job.waitForCompletion(true) ? 0 : 1);
+  }
+}
+
+
+#after writing code 
+click project , build path, add external archives , file system, usr,lib,hadoop, then add hadoopcommon2.6.0 jarfile
+similarly
+click project , build path, add external archives , file system, usr, lib, hadoop,had.core.jarfile 3rd file 
+
+
+#create a file on desktop of cloudera and add this data to it 
+from this site 
+https://mapreduceprogram.blogspot.com/2024/02/mapreduce-program-in-hadoop-by-using.html 
+
+
+# now open terminal 
+- pwd
+-ls
+- Hadoop fs -put Desktop/process.txt process.txt
+
+
+
+#Create a jar file 
+click on program , export, java, JAR file , next , browse, cloudera, rename it as process.jar 
+
+#now open terminal and run this 
+-hadoop jar process.jar IPProcess.IPProcess process.txt dir16
+		jar     package    class    text file  
+
+-Hadoop fs -cat dir16/part-r-00000
+
+

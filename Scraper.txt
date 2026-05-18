@@ -1,0 +1,158 @@
+Scraper
+
+In College Lab
+
+Open Terminal using:
+
+Ctrl + Alt + T
+
+Then check Python:
+
+python3 --version
+Check If Jupyter Exists
+
+Type:
+
+jupyter notebook
+
+If browser opens → everything already installed ✅
+
+If Jupyter Not Installed
+
+Then install:
+
+pip3 install notebook --break-system-packages
+Install Required Libraries
+pip3 install requests beautifulsoup4 --break-system-packages
+Then Perform Practical
+Open Jupyter
+New → Python 3
+Paste scraper code
+Press:
+Shift + Enter
+
+
+code
+
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://books.toscrape.com/"
+responce = requests.get(url)
+
+soup = BeautifulSoup(responce.text, "html.parser")
+
+books = soup.find_all("article" , class_="product_pod")
+
+for book in books :
+
+    title = book.h3.a["title"]
+
+    price  = book.find("p", class_="price_color").text
+
+    rating  = book.find("p")["class"][1]
+
+    print("title" , title)
+    print("price" , price)
+    print("rating", rating)
+    print("******************************************")
+
+
+
+
+
+
+
+
+code :
+
+
+# Required Libraries Import Karna
+
+import requests
+from bs4 import BeautifulSoup
+
+print("===== AMAZON PRODUCT SCRAPER =====\n")
+
+# Amazon Product URL
+url = "https://amzn.in/d/0ecqcLxJ"
+
+# Browser Headers
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "Accept-Language": "en-US,en;q=0.9"
+}
+
+# Request bhejna
+response = requests.get(url, headers=headers)
+
+print("Website Response Status :", response.status_code)
+
+# HTML Parse karna
+soup = BeautifulSoup(response.content, "html.parser")
+
+print("\n===== PRODUCT DETAILS =====\n")
+
+# Product Name
+try:
+    product_name = soup.find("span", id="productTitle").get_text(strip=True)
+    print("🛒 Product Name :", product_name)
+except:
+    print("🛒 Product Name : Not Available")
+
+# Product Price
+try:
+    product_price = soup.find("span", class_="a-price-whole").get_text(strip=True)
+    print("💰 Price :", product_price)
+except:
+    print("💰 Price : Not Available")
+
+# Product Rating
+try:
+    product_rating = soup.find("span", class_="a-icon-alt").get_text(strip=True)
+    print("⭐ Rating :", product_rating)
+except:
+    print("⭐ Rating : Not Available")
+
+print("-" * 60)
+
+print("\n===== CUSTOMER REVIEWS =====\n")
+
+# Reviews
+reviews = soup.find_all("span", {"data-hook": "review-body"})
+
+# Customer Names
+customers = soup.find_all("span", class_="a-profile-name")
+
+# Ratings
+ratings = soup.find_all("i", {"data-hook": "review-star-rating"})
+
+# Agar reviews nahi mile
+if len(reviews) == 0:
+    print("❌ Reviews Not Available")
+    print("👉 Amazon sometimes blocks review scraping.")
+    print("👉 Try another product link with visible reviews.")
+else:
+
+    # Reviews print karna
+    for i in range(min(len(reviews), len(customers), len(ratings))):
+
+        try:
+            customer_name = customers[i].get_text(strip=True)
+
+            rating = ratings[i].get_text(strip=True)
+
+            review = reviews[i].get_text(strip=True)
+
+            print("👤 Customer Name :", customer_name)
+
+            print("⭐ Rating :", rating)
+
+            print("💬 Review :", review)
+
+            print("🏷️ Comment Tag : Not Available")
+
+            print("-" * 60)
+
+        except:
+            pass

@@ -1,0 +1,253 @@
+5 adult and iris 
+tableau - adult and iris flower dataset
+sidminer07-07871485c2     this is tableau url
+
+https://archive.ics.uci.edu/ml/datasets/adult
+https://www.kaggle.com/wenruliu/adult-income-dataset
+https://archive.ics.uci.edu/ml/datasets/iris
+https://www.kaggle.com/arshid/iris-flower-dataset
+
+
+open - Adult.csv  dataset - join adult NW1.csv to it 
+
+1) 1D 
+
+rows - CNT(Gender)      #Right click make it measure- count
+Color - (Gender)
+
+
+2) 2D 
+
+Column - Race      
+Rows - CNT(Income)	 #Right click make it measure- count
+
+
+3) 3D
+Column - Occupation , Gender       
+Rows - CNT(Income)	 #Right click make it measure- count
+color -  Gender
+
+
+4) multidimensional 
+column - Workclass , Gender , Race
+Row - CNT (Income)
+Color - Gender
+
+
+5) Hierarchical 
+color - CNT(Income)
+Size - CNT (Income)
+label - Occupation
+
+6) Temporal 
+column - Age 	(right click age make it dimensionto make line )
+Rows - SUM(hours-per-week)
+
+7)Network data visualization
+columns -  line x		 (right click - dimension)
+rows -  line y , circle y        (right click - dimension)
+
+In marks 
+
+circle y -> drop down -> select line
+in it 
+color - Measure names 
+detail -  relationship
+
+
+circle u -> 
+In it 
+color - node 
+detail - relationship
+label - node
+increase size
+
+at last click on circle y and -> dual axis 
+
+
+
+
+
+
+
+
+
+
+
+IRIS dataset 
+
+
+1D (Linear) Visualization
+Example:
+Count of Species
+Steps
+Drag:
+Species
+to Rows
+
+Drag:
+Number of Records(iris.csv)
+(or Count of Species)
+to Columns
+
+Choose:
+Bar Chart
+
+
+2D (Planar) Visualization
+Example:
+
+Species vs Petal Length
+Steps
+Columns
+Drag:
+Species
+
+Rows
+Drag:
+Petal Length Cm
+Choose
+Bar Chart
+
+or for 2d 
+Sepal Length vs Sepal Width
+Steps
+Drag:
+SepalLengthCm
+to Columns
+
+Drag:
+SepalWidthCm
+to Rows
+right click both make both dimensions
+Choose:
+Scatter Plot
+
+
+
+Now:
+
+X vs Y
+3D Visualization
+Example:
+Petal Length vs Species vs Sepal Width
+Steps
+Drag:
+Species
+
+to Columns
+
+Drag:
+PetalLengthCm
+
+to Rows
+
+Drag:
+SepalWidthCm
+
+to Color or Size
+
+Now 3 variables are involved.
+
+
+
+
+Temporal Visualization
+
+Iris dataset has no time field.
+
+So use continuous trend.
+
+Example:
+SepalLengthCm vs PetalLengthCm
+Steps
+Drag:
+SepalLengthCm
+
+to Columns
+
+Drag:
+PetalLengthCm
+
+to Rows
+
+Choose:
+Line Chart
+
+This creates trend/progression visualization.
+
+Multidimensional Visualization
+Example:
+
+Use:
+
+Species
+SepalLengthCm
+SepalWidthCm
+PetalLengthCm
+PetalWidthCm
+
+Steps
+Columns:
+Species
+
+Rows:
+SUM(PetalLengthCm)
+
+Color:
+PetalWidthCm
+
+Size:
+SepalWidthCm
+
+Label:
+Species
+
+Now 4–5 variables are used together.
+
+
+
+Tree / Hierarchical Visualization
+Example Hierarchy:
+Species
+   └── PetalLengthCm
+
+Steps
+Create hierarchy:
+Species → PetalLengthCm
+Drag hierarchy to Rows
+
+Drag:
+SUM(SepalLengthCm)
+to Columns
+
+OR use:
+
+Treemap
+Network Visualization
+
+Iris dataset is NOT ideal for network graphs.
+
+But you can fake one.
+
+Example:
+Species as nodes
+PetalLengthCm relation
+
+Better suited datasets:
+
+social networks
+connected systems
+
+So for Iris:
+
+optional/basic only
+Best Summary Table
+Visualization	Iris Example
+1D	Count of Species
+2D	SepalLength vs SepalWidth
+3D	Species + PetalLength + SepalWidth
+Temporal	SepalLength vs PetalLength line
+Multidimensional	Species + multiple flower measurements
+Tree	Species hierarchy
+Network	Basic optional node relation
